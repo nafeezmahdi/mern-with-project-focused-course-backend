@@ -67,10 +67,10 @@ app.use((error, req, res, next) => {
 
 mongoose
   .connect(
-    `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@todocluster.vj1b1er.mongodb.net/${process.env.DB_NAME}?appName=TodoCluster`,
+    `mongodb+srv://	${encodeURIComponent(process.env.DB_USER)}:${encodeURIComponent(process.env.DB_PASSWORD)}@todocluster.vj1b1er.mongodb.net/${process.env.DB_NAME}?appName=TodoCluster`,
   )
   .then(() => {
-    app.listen(5000);
+  app.listen(process.env.PORT || 5000, "0.0.0.0");
   })
   .catch((err) => {
     console.log(err);
